@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - PetPlanet</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-bar">
+                <div class="logo">
+                    <div class="logo-container">
+                        <img src="PetPlanet.png.png" alt="PetPlanet Logo" class="logo-image">
+                        <div class="logo-text">
+                            <h1>PetPlanet</h1>
+                        </div>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <a href="index.html#inicio">Inicio</a>
+                    <a href="index.html#productos">Productos</a>
+                    <a href="index.html#nosotros">Nosotros</a>
+                    <a href="index.html#contacto">Contacto</a>
+                </nav>
+                <div class="nav-icons">
+                    <a href="index.html#productos" class="icon-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="m19 19-3.5-3.5"></path>
+                            <circle cx="11" cy="11" r="8"></circle>
+                        </svg>
+                    </a>
+                    <a href="cart.html" class="icon-btn cart-btn active">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="8" cy="21" r="1"></circle>
+                            <circle cx="19" cy="21" r="1"></circle>
+                            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                        </svg>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <button class="icon-btn" id="user-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <nav class="breadcrumb-nav">
+                <a href="index.html">Inicio</a>
+                <span>></span>
+                <a href="index.html#productos">Productos</a>
+                <span>></span>
+                <span class="current">Carrito de Compras</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Carrito de Compras -->
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Tu Carrito de Compras</h1>
+            
+            <div class="cart-layout">
+                <!-- Items del Carrito -->
+                <div class="cart-items-section">
+                    <div class="section-header">
+                        <h2>Productos en el Carrito</h2>
+                        <span class="items-count" id="items-count">0 productos</span>
+                    </div>
+                    
+                    <div class="cart-items-list" id="cart-items-list">
+                        <!-- Los items del carrito se cargan dinámicamente -->
+                    </div>
+                    
+                    <div class="empty-cart-message" id="empty-cart-message">
+                        <div class="empty-cart-icon">🛒</div>
+                        <h3>Tu carrito está vacío</h3>
+                        <p>¡Descubre nuestros productos para mascotas!</p>
+                        <a href="index.html#productos" class="btn btn-primary">Ver Productos</a>
+                    </div>
+                </div>
+
+                <!-- Resumen del Pedido -->
+                <div class="order-summary">
+                    <div class="summary-card">
+                        <h3>Resumen del Pedido</h3>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal-price">$0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Envío:</span>
+                                <span id="shipping-price">$0</span>
+                            </div>
+                            <div class="summary-row discount">
+                                <span>Descuento:</span>
+                                <span id="discount-price">-$0</span>
+                            </div>
+                            <div class="summary-row total">
+                                <strong>Total:</strong>
+                                <strong id="total-price">$0</strong>
+                            </div>
+                        </div>
+
+                        <div class="shipping-info">
+                            <div class="shipping-message" id="shipping-message">
+                                <span class="free-shipping">🎉 ¡Envío GRATIS!</span>
+                                <span>Agrega $<span id="missing-amount">500</span> más para envío gratis</span>
+                            </div>
+                        </div>
+
+                        <div class="summary-actions">
+                            <button class="btn btn-primary btn-full" id="checkout-btn">
+                                Proceder al Pago
+                            </button>
+                            <button class="btn btn-secondary btn-full" id="continue-shopping-btn">
+                                Seguir Comprando
+                            </button>
+                            <button class="btn btn-clear" id="clear-cart-btn">
+                                Vaciar Carrito
+                            </button>
+                        </div>
+
+                        <div class="payment-methods">
+                            <h4>Métodos de Pago Aceptados</h4>
+                            <div class="payment-icons">
+                                <span>💳</span>
+                                <span>🏦</span>
+                                <span>📱</span>
+                                <span>🔵</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cupón de Descuento -->
+                    <div class="coupon-card">
+                        <h4>¿Tienes un cupón de descuento?</h4>
+                        <div class="coupon-form">
+                            <input type="text" id="coupon-code" placeholder="Código de cupón">
+                            <button class="btn btn-outline" id="apply-coupon-btn">Aplicar</button>
+                        </div>
+                        <div class="coupon-message" id="coupon-message"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productos Recomendados -->
+            <div class="recommended-products">
+                <h2>Productos que podrían interesarte</h2>
+                <div class="recommended-grid" id="recommended-grid">
+                    <!-- Productos recomendados se cargan dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="PetPlanet.png.png" alt="PetPlanet" class="footer-logo-image">
+                        <h3>PetPlanet</h3>
+                    </div>
+                    <p>El planeta donde tus mascotas son lo primero</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Productos</h4>
+                    <a href="index.html#productos" class="footer-link">Alimentos</a>
+                    <a href="index.html#productos" class="footer-link">Juguetes</a>
+                    <a href="index.html#productos" class="footer-link">Higiene</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Empresa</h4>
+                    <a href="index.html#nosotros" class="footer-link">Nosotros</a>
+                    <a href="index.html#contacto" class="footer-link">Contacto</a>
+                    <a href="#" class="footer-link">Blog</a>
+                    <a href="#" class="footer-link">Trabaja con Nosotros</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Ayuda</h4>
+                    <a href="#" class="footer-link">FAQ</a>
+                    <a href="#" class="footer-link">Envíos</a>
+                    <a href="#" class="footer-link">Devoluciones</a>
+                    <a href="#" class="footer-link">Términos y Condiciones</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PetPlanet. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="cart.js"></script>
+</body>
+</html>
